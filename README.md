@@ -10,6 +10,7 @@
 |---|---|---|
 | [`deep-learn`](./skills/deep-learn/SKILL.md) | 深度学习工作流 | 文章 / X 帖 / YouTube / B站视频无损抓取 → 三种学习模式（精学 / 速学 / 苏格拉底陪练）→ 沉淀结构化笔记、1 页自检卡与写作可用素材卡 |
 | [`kb-vault`](./skills/kb-vault/SKILL.md) | 本地第二大脑（LLM Wiki）管理与写作调用 | 初始化 Obsidian 兼容知识库、跨篇检索（支持中英文）、`source_ref` 溯源与断链体检（Lint）、一键生成带出处的写作事实底座（Brief） |
+| [`skill-ship`](./skills/skill-ship/SKILL.md) | 跨工作区 Skill 沉淀与发布元技能 | 在任意工作区把成熟流程抽离成标准 Skill、自动扫描个人路径与密钥泄漏（Audit）、一键全局软链并推送到本技能仓库 |
 
 ## 架构理念（Skill 与 Data 分离）
 
@@ -17,7 +18,8 @@
 公开技能仓库（本仓库，可 GitHub 开源 & 全局安装）
 └── skills/
     ├── deep-learn/      # 怎么抓、怎么学、怎么沉淀卡片
-    └── kb-vault/        # 怎么建库、怎么检索、怎么体检、怎么供稿给写作工作流
+    ├── kb-vault/        # 怎么建库、怎么检索、怎么体检、怎么供稿给写作工作流
+    └── skill-ship/      # 在任意工作区把新流程脱敏封装并发布到本仓库
 
 本地私有知识库（$KB_VAULT_PATH，默认 ~/KnowledgeVault，纯本地 + Obsidian 可视化）
 ├── AGENTS.md            # 本库专属规则与标签规范
