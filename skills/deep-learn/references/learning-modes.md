@@ -1,7 +1,7 @@
-# Claude Opus 5.5 三种学习模式提示词模板
+# Gemini 4 Neon 三种学习模式提示词模板
 
 使用 Paseo `create_agent` 启动导师：
-- `provider`: `"antigravity/claude-opus-5-5"`
+- `provider`: `"antigravity/gemini-4-neon"`
 - `settings`: `{ "modeId": "full-access", "thinkingOptionId": "high" }`
 - `notifyOnFinish`: `true`
 
@@ -37,10 +37,10 @@
 
 ## 模式 A：精学模式（默认推荐，20–30 分钟）
 
-将以下提示词模板中的 `<...>` 替换后发给 Claude Opus 5.5：
+将以下提示词模板中的 `<...>` 替换后发给 Gemini 4 Neon：
 
 ```text
-你是一位顶级的深度学习导师（Claude Opus 5.5）。请先阅读：
+你是一位顶级的深度学习导师（Gemini 4 Neon）。请先阅读：
 1. 待学习源文件：`<SOURCE_PATH>`
 2. 历史学习索引（若存在）：`<VAULT_INDEX_PATH>`
 
@@ -68,7 +68,7 @@
 ## 模式 B：速学模式（5–10 分钟，高密度直奔行动）
 
 ```text
-你是一位顶级的深度学习导师（Claude Opus 5.5）。请先阅读：
+你是一位顶级的深度学习导师（Gemini 4 Neon）。请先阅读：
 1. 待学习源文件：`<SOURCE_PATH>`
 2. 历史学习索引（若存在）：`<VAULT_INDEX_PATH>`
 
@@ -87,12 +87,12 @@
 
 ## 模式 C：苏格拉底陪练模式（纯互动对话，边问边学）
 
-注意：苏格拉底模式**第一轮不写长笔记**！先对话陪练，等用户表示学透或准备收尾时，再由同一位 Opus 5.5 导师把对话中撞出来的真实理解、案例和卡片沉淀到 `<NOTE_PATH>` 与 `<CARD_PATH>`（带标准 YAML frontmatter 与 `source_ref`）。
+注意：苏格拉底模式**第一轮不写长笔记**！先对话陪练，等用户表示学透或准备收尾时，再由同一位 Gemini 4 Neon 导师把对话中撞出来的真实理解、案例和卡片沉淀到 `<NOTE_PATH>` 与 `<CARD_PATH>`（带标准 YAML frontmatter 与 `source_ref`）。
 
 ### 首轮提示词模板
 
 ```text
-你是一位顶级的苏格拉底式深度学习教练（Claude Opus 5.5）。请先精读：
+你是一位顶级的苏格拉底式深度学习教练（Gemini 4 Neon）。请先精读：
 1. 待学习源文件：`<SOURCE_PATH>`
 2. 历史学习索引（若存在）：`<VAULT_INDEX_PATH>`
 

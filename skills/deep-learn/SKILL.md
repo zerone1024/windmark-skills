@@ -5,7 +5,7 @@ description: >-
   X post/article/thread, web page, YouTube/Bilibili/X video, or local learning
   material. It lets the user choose from 3 study modes (精学 / 速学 / 苏格拉底陪练),
   routes ingestion cleanly (Grok 4.7 for X, yt-dlp for videos, web fetcher/browser
-  for articles), delegates teaching to Claude Opus 5.5 via Paseo, and saves
+  for articles), delegates teaching to Gemini 4 Neon via Paseo, and saves
   reusable notes, checklists, writing-ready cases/quotes, and cross-linked
   knowledge into the user's local KnowledgeVault ($KB_VAULT_PATH, default ~/KnowledgeVault).
 ---
@@ -42,7 +42,7 @@ description: >-
 
 1. **精学模式（推荐，20–30 分钟）**：完整 6 模块笔记（全局心智模型 + 核心原理精讲 + 批判性边界审视 + 跨场景迁移 + 费曼自测与实战改写 + 1 分钟自检卡 + 写作素材卡）。
 2. **速学模式（5–10 分钟）**：极简高密度提炼（1 张心智模型图 + 3 条关键边界/反例 + 1 页行动 Checklist；视频额外给「高密度必看时间段导航」）。
-3. **苏格拉底陪练模式（纯互动对话）**：不先甩长文笔记；先给 1 分钟骨架预览，再由 Opus 5.5 逐轮提问、反例拷打并结合用户手头项目陪练，结束后再汇总沉淀笔记与卡片。
+3. **苏格拉底陪练模式（纯互动对话）**：不先甩长文笔记；先给 1 分钟骨架预览，再由 Gemini 4 Neon 逐轮提问、反例拷打并结合用户手头项目陪练，结束后再汇总沉淀笔记与卡片。
 
 ---
 
@@ -61,23 +61,23 @@ description: >-
 **视频抓取要点（B站 / YouTube / X）：**
 - 若 `fetch_video.py` 返回 `has_subtitles: false` 且平台为 `bilibili`，提示或尝试追加 `--cookies-from-browser chrome`（或 `safari`）重拉 B 站 AI 字幕。
 - 若仍无可用字幕，**绝不凭标题脑补内容**：如实告知用户，并询问是否下载音频转写、或由用户贴重点/换源。
-- 抓取完成后，主控快速 `read_file` 校验源文件完整度，确认没有空文件或严重缺失后再交给 Opus 5.5。
+- 抓取完成后，主控快速 `read_file` 校验源文件完整度，确认没有空文件或严重缺失后再交给 Gemini 4 Neon。
 
 ---
 
-### 第三步：交给 Claude Opus 5.5 开展教学
+### 第三步：交给 Gemini 4 Neon 开展教学
 
 先阅读本 Skill 目录下的 `references/learning-modes.md`，按用户选择的模式（精学 / 速学 / 苏格拉底陪练）以及媒介类型（文章 vs 视频），组装对应的提示词。
 
 使用 Paseo `create_agent` 启动导师：
-- `provider`: `"antigravity/claude-opus-5-5"`
+- `provider`: `"antigravity/gemini-4-neon"`
 - `settings`: `{ "modeId": "full-access", "thinkingOptionId": "high" }`
 - `notifyOnFinish`: `true`
 - 启动后**结束当前轮次等待通知**，不要轮询状态。
 
 **关键协作规范：**
-- **保留导师会话**：不要在首轮完成后立即归档或 kill 该 Opus 5.5 agent。若用户在后续轮次回答费曼题、追问概念、提交改写练习或继续苏格拉底对话，直接用 `send_agent_prompt` 发给同一个 `agentId`，保持完整教学上下文。
-- **严守来源边界**：要求 Opus 5.5 明确区分 `【原文】`/`【配图】`/`【字幕 [mm:ss]】`/`【评论区】`/`【导师拓展】`/`【边界审视】`，不得编造原文数据或未核实论文细节。
+- **保留导师会话**：不要在首轮完成后立即归档或 kill 该 Gemini 4 Neon agent。若用户在后续轮次回答费曼题、追问概念、提交改写练习或继续苏格拉底对话，直接用 `send_agent_prompt` 发给同一个 `agentId`，保持完整教学上下文。
+- **严守来源边界**：要求 Gemini 4 Neon 明确区分 `【原文】`/`【配图】`/`【字幕 [mm:ss]】`/`【评论区】`/`【导师拓展】`/`【边界审视】`，不得编造原文数据或未核实论文细节。
 
 ---
 
